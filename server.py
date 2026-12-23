@@ -322,11 +322,13 @@ except ImportError:
                 return
             cmd, dtype = v[4] & 0x0F, v[5]
             if cmd == 4:
-                ok = v[10] == 1
-                self.on_event({"ack": dtype, "ok": ok})
+                status = v[10]
+                ok = status == 1
+                self.on_event({"ack": dtype, "ok": ok, "status": status})
                 waiter = self._ack_events.get(dtype)
                 if waiter is not None:
                     waiter["ok"] = ok
+                    waiter["status"] = status
                     waiter["ev"].set()
                 return
             self.buf = {
@@ -456,12 +458,15 @@ except ImportError:
                     + chunk
                 )
                 ev = asyncio.Event()
-                watch._ack_events[26] = {"ev": ev, "ok": False}
+                watch._ack_events[26] = {"ev": ev, "ok": False, "status": None}
                 try:
                     await watch._write(pages(1, 26, payload))
                     await asyncio.wait_for(ev.wait(), timeout=5.0)
                     if not watch._ack_events[26]["ok"]:
-                        raise RuntimeError(f"Watch rejected QR packet (type 26) at offset {offset}")
+                        st = watch._ack_events[26].get("status")
+                        if st == 3:
+                            raise RuntimeError("Native QR Slot (type 26) is not supported by this boAt FLASH firmware (status 3) — use Scannable QR Watch Face (type 131) instead.")
+                        raise RuntimeError(f"Watch rejected QR packet (type 26, status {st}) at offset {offset}")
                 finally:
                     watch._ack_events.pop(26, None)
                 offset += len(chunk)

@@ -2456,6 +2456,19 @@ NO EXCUSES.</textarea>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
         <span>Update Native QR Slot Only (type 26)</span>
       </button>
+      <div id="nqr-unsupported-banner" class="alert-banner warn hidden" style="margin-top:12px;" role="alert">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-amber); flex-shrink:0;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <div style="flex:1;">
+          <div style="font-weight:700; font-size:14px;">boAt FLASH Firmware Doesn't Support Native QR Slot (type 26)</div>
+          <p style="font-size:12px; color:var(--fg-secondary); margin:4px 0 10px;">
+            Your watch returned <code>status 3 (unsupported)</code> — native type 26 is only enabled on newer models like Flash Plus. Push this exact UPI QR as a scannable Watch Face instead:
+          </p>
+          <button type="button" id="nqr-btn-fallback-wf" class="btn btn-primary" style="width:100%;">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span>Push This QR as Scannable Watch Face (type 131)</span>
+          </button>
+        </div>
+      </div>
       <p style="font-size:12px; color:var(--fg-muted); margin-top:8px;" id="nqr-payload-preview">
         Payload: enter your UPI ID above — watch face will not be interrupted.
       </p>
@@ -5462,11 +5475,64 @@ async function generateQrMatrix(text) {
           }
           showToast(`Native QR Slot ${index} ("${name}") updated — watch face untouched!`, 'ok');
         } catch (e) {
-          log('native qr error:', e.message || String(e));
-          showToast('Native QR push failed: ' + (e.message || String(e)), 'bad');
+          const msg = e.message || String(e);
+          log('native qr error:', msg);
+          if (msg.includes('status 3') || msg.includes('not supported') || msg.includes('rejected QR')) {
+            if ($('nqr-unsupported-banner')) $('nqr-unsupported-banner').classList.remove('hidden');
+            showToast('boAt FLASH firmware returned status 3 (type 26 unsupported) — use the Watch Face button below!', 'bad');
+          } else {
+            showToast('Native QR push failed: ' + msg, 'bad');
+          }
         } finally {
           btn.classList.remove('is-loading');
           updateBtn();
+        }
+      };
+    }
+
+    if ($('nqr-btn-fallback-wf')) {
+      $('nqr-btn-fallback-wf').onclick = async () => {
+        const c = $('nqr-watch-canvas');
+        if (!c || !buildPayload()) return;
+        const btn = $('nqr-btn-fallback-wf');
+        btn.classList.add('is-loading');
+        btn.disabled = true;
+        try {
+          const pixels = c.getContext('2d').getImageData(0, 0, 240, 240).data;
+          const pxCount = 240 * 240;
+          const bin = new Uint8Array(10 + pxCount * 2);
+          const col565 = (((0x2A & 0xF8) << 8) | ((0x17 & 0xFC) << 3) | (0x0F >> 3)) & 0xFFFF;
+          bin[0] = 0; bin[1] = 0; bin[2] = 0;
+          bin[3] = col565 & 0xFF; bin[4] = (col565 >> 8) & 0xFF;
+          bin[5] = 2; bin[6] = 240; bin[7] = 0; bin[8] = 240; bin[9] = 0;
+          let pos = 10;
+          for (let i = 0; i < pxCount; i++) {
+            const r = pixels[i * 4], g = pixels[i * 4 + 1], b = pixels[i * 4 + 2];
+            const v = (((b & 0xF8) << 8) | ((g & 0xFC) << 3) | (r >> 3)) & 0xFFFF;
+            bin[pos++] = (v >> 8) & 0xFF;
+            bin[pos++] = v & 0xFF;
+          }
+          if (bridge) {
+            let bStr = '';
+            for (let i = 0; i < bin.length; i += 0x8000) bStr += String.fromCharCode.apply(null, bin.subarray(i, i + 0x8000));
+            showToast('Streaming UPI QR Watch Face in background…', 'ok');
+            await post('watchface', { bin_b64: btoa(bStr), chunk_size: 200 });
+          } else {
+            showToast('Sending QR Watch Face over Web Bluetooth…', 'ok');
+            await send(CMD.REQUEST, 132);
+            await new Promise(r => setTimeout(r, 400));
+            for (let off = 0; off < bin.length; off += 200) {
+              const sl = bin.subarray(off, Math.min(bin.length, off + 200));
+              await send(CMD.SEND, 131, cat(new Uint8Array([2]), u32(bin.length), u32(off), sl));
+              await new Promise(r => setTimeout(r, 65));
+            }
+            showToast('Scannable QR Watch Face uploaded!', 'ok');
+          }
+        } catch (err) {
+          showToast('QR Watch Face failed: ' + (err.message || String(err)), 'bad');
+        } finally {
+          btn.classList.remove('is-loading');
+          btn.disabled = false;
         }
       };
     }
