@@ -1,8 +1,9 @@
 // Service Worker for boAt FLASH Watch Web App
-const CACHE_NAME = 'flash-watch-v4';
+const CACHE_NAME = 'flash-watch-v14';
 const ASSETS = [
   './',
   'index.html',
+  'qrcode.js',
   'icon.svg',
   'manifest.webmanifest'
 ];

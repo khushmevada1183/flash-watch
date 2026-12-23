@@ -16,4 +16,5 @@ FlashWatch-iOS-IPA/
 build_artifacts/
 temp_profiles/
 zsign_bin/
+.venv/
 
