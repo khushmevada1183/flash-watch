@@ -11,68 +11,71 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <title>boAt FLASH — Watch Control Studio</title>
 <style>
   /* =========================================================================
-     boAt FLASH Design System (UI/UX Pro Max: Vibrant & Block-based)
-     Palette: Energy Orange (#F97316) + Success Green (#22C55E)
-     Typography: Barlow Condensed (Display/KPI) + Barlow (Body) + JetBrains Mono
+     boAt FLASH Design System (Gen-Z 2026: Obsidian Liquid Glass + Aura Mesh)
      ========================================================================= */
   :root {
-    --color-primary: #F97316;
-    --color-primary-hover: #FB923C;
-    --color-primary-soft: rgba(249, 115, 22, 0.16);
-    --color-on-primary: #0F172A;
+    --color-primary: #FF5A36;
+    --color-primary-hover: #FF785A;
+    --color-primary-grad: linear-gradient(135deg, #FF5A36 0%, #FF2E93 100%);
+    --color-primary-soft: rgba(255, 90, 54, 0.16);
+    --color-on-primary: #FFFFFF;
 
-    --color-accent: #22C55E;
-    --color-accent-soft: rgba(34, 197, 94, 0.16);
-    --color-on-accent: #0F172A;
+    --color-accent: #4ADE80;
+    --color-accent-soft: rgba(74, 222, 128, 0.16);
+    --color-on-accent: #052E16;
 
     --color-sky: #38BDF8;
     --color-sky-soft: rgba(56, 189, 248, 0.15);
 
     --color-coral: #FB7185;
-    --color-coral-soft: rgba(251, 113, 133, 0.15);
+    --color-coral-soft: rgba(251, 113, 133, 0.16);
 
-    --color-danger: #EF4444;
-    --color-danger-soft: rgba(239, 68, 68, 0.16);
+    --color-violet: #A78BFA;
+    --color-violet-soft: rgba(167, 139, 250, 0.16);
 
-    --color-amber: #F59E0B;
-    --color-amber-soft: rgba(245, 158, 11, 0.16);
+    --color-danger: #F87171;
+    --color-danger-soft: rgba(248, 113, 113, 0.16);
 
-    /* Dark Mode Surfaces (Default) */
-    --bg-canvas: #111827;
-    --bg-surface: #1F2937;
-    --bg-card: #263142;
-    --bg-card-elevated: #2D3A4F;
-    --bg-inset: #161E2E;
-    --bg-nav: rgba(17, 24, 39, 0.88);
-    --border-color: #374151;
-    --border-strong: #4B5563;
+    --color-amber: #FBBF24;
+    --color-amber-soft: rgba(251, 191, 36, 0.16);
 
-    /* High-Contrast Typography (WCAG AA >= 4.5:1) */
+    /* Dark Mode: Deep Obsidian + Frosted Liquid Glass */
+    --bg-canvas: #06060B;
+    --bg-surface: #0E0F18;
+    --bg-card: rgba(18, 19, 30, 0.74);
+    --bg-card-elevated: rgba(26, 28, 44, 0.84);
+    --bg-inset: rgba(10, 11, 18, 0.78);
+    --bg-nav: rgba(10, 10, 18, 0.76);
+    --border-color: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+
+    /* High-Contrast Typography */
     --fg-primary: #F8FAFC;
     --fg-secondary: #CBD5E1;
     --fg-muted: #94A3B8;
 
-    --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
-    --shadow-cta: 0 8px 24px -6px rgba(249, 115, 22, 0.45);
-    --radius-lg: 20px;
-    --radius-md: 14px;
-    --radius-sm: 10px;
+    --shadow-card: 0 18px 44px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-cta: 0 10px 28px -6px rgba(255, 46, 147, 0.45);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
     --radius-pill: 9999px;
 
-    --font-display: "Barlow Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   [data-theme="light"] {
-    --color-primary: #EA580C;
-    --color-primary-hover: #C2410C;
-    --color-primary-soft: rgba(234, 88, 12, 0.12);
+    --color-primary: #F43F5E;
+    --color-primary-hover: #E11D48;
+    --color-primary-grad: linear-gradient(135deg, #FF5A36 0%, #EC4899 100%);
+    --color-primary-soft: rgba(244, 63, 94, 0.12);
     --color-on-primary: #FFFFFF;
 
     --color-accent: #16A34A;
@@ -85,21 +88,21 @@
     --color-coral: #E11D48;
     --color-coral-soft: rgba(225, 29, 72, 0.12);
 
-    --bg-canvas: #F1F5F9;
-    --bg-surface: #E2E8F0;
-    --bg-card: #FFFFFF;
-    --bg-card-elevated: #F8FAFC;
-    --bg-inset: #F1F5F9;
-    --bg-nav: rgba(255, 255, 255, 0.92);
-    --border-color: #CBD5E1;
-    --border-strong: #94A3B8;
+    --bg-canvas: #F5F5FA;
+    --bg-surface: #EAEAF4;
+    --bg-card: rgba(255, 255, 255, 0.84);
+    --bg-card-elevated: rgba(255, 255, 255, 0.96);
+    --bg-inset: rgba(241, 242, 250, 0.88);
+    --bg-nav: rgba(255, 255, 255, 0.82);
+    --border-color: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.18);
 
-    --fg-primary: #0F172A;
-    --fg-secondary: #334155;
-    --fg-muted: #475569;
+    --fg-primary: #09090B;
+    --fg-secondary: #3F3F46;
+    --fg-muted: #52525B;
 
-    --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
-    --shadow-cta: 0 8px 22px -6px rgba(234, 88, 12, 0.38);
+    --shadow-card: 0 14px 36px -14px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --shadow-cta: 0 10px 26px -6px rgba(244, 63, 94, 0.35);
   }
 
   *, *::before, *::after {
@@ -123,13 +126,15 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     background-image:
-      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(249, 115, 22, 0.12), transparent 65%),
-      radial-gradient(ellipse 60% 40% at 95% 15%, rgba(34, 197, 94, 0.08), transparent 60%);
+      radial-gradient(ellipse 65% 45% at 15% -5%, rgba(139, 92, 246, 0.22), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 88% 8%, rgba(255, 46, 147, 0.16), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(0, 240, 255, 0.10), transparent 65%);
   }
 
   [data-theme="light"] body {
     background-image:
-      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(234, 88, 12, 0.08), transparent 65%);
+      radial-gradient(ellipse 65% 45% at 15% -5%, rgba(139, 92, 246, 0.12), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 88% 8%, rgba(236, 72, 153, 0.10), transparent 60%);
   }
 
   /* Focus Rings (WCAG 2.2) */
@@ -170,8 +175,8 @@
   .brand-mark {
     width: 44px;
     height: 44px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--color-primary), #FB923C);
+    border-radius: 14px;
+    background: var(--color-primary-grad);
     color: var(--color-on-primary);
     display: flex;
     align-items: center;
@@ -295,10 +300,10 @@
   }
 
   .nav-tab.active {
-    background: var(--color-primary);
+    background: var(--color-primary-grad);
     color: var(--color-on-primary);
     font-weight: 700;
-    box-shadow: 0 4px 14px -4px rgba(249, 115, 22, 0.55);
+    box-shadow: var(--shadow-cta);
   }
 
   .nav-tab svg {
@@ -346,16 +351,15 @@
   }
 
   .btn-primary {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
+    background: var(--color-primary-grad);
+    border-color: transparent;
     color: var(--color-on-primary);
     box-shadow: var(--shadow-cta);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: var(--color-primary-hover);
-    border-color: var(--color-primary-hover);
-    box-shadow: 0 10px 28px -6px rgba(249, 115, 22, 0.55);
+    filter: brightness(1.08);
+    box-shadow: 0 14px 32px -6px rgba(255, 46, 147, 0.55);
   }
 
   .btn-accent {
@@ -451,11 +455,13 @@
 
   .card {
     background: var(--bg-card);
+    backdrop-filter: blur(24px) saturate(1.35);
+    -webkit-backdrop-filter: blur(24px) saturate(1.35);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     padding: 24px;
     box-shadow: var(--shadow-card);
-    transition: border-color 200ms var(--ease);
+    transition: border-color 220ms var(--ease), transform 220ms var(--ease);
   }
 
   .card-header {
@@ -502,14 +508,22 @@
 
   .badge-orange {
     background: var(--color-primary-soft);
-    color: var(--color-primary);
-    border-color: transparent;
+    color: #FF8566;
+    border-color: rgba(255, 90, 54, 0.3);
   }
 
   .badge-green {
     background: var(--color-accent-soft);
-    color: var(--color-accent);
-    border-color: transparent;
+    color: #4ADE80;
+    border-color: rgba(74, 222, 128, 0.28);
+  }
+
+  [data-theme="light"] .badge-orange {
+    color: #E11D48;
+  }
+
+  [data-theme="light"] .badge-green {
+    color: #15803D;
   }
 
   /* Watch Stage Hero Card */
@@ -2327,20 +2341,32 @@ NO EXCUSES.</textarea>
             <input type="text" id="txtwf-sub" maxlength="28" value="DAILY FOCUS ⚡" placeholder="e.g. ALWAYS YOURS ♥">
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="txtwf-emblem">Vector Emblem &amp; Decorative Frame</label>
-            <select id="txtwf-emblem">
-              <option value="none">None (Clean Minimal Ring)</option>
-              <option value="hearts" selected>❤️ Hearts &amp; Floating Love</option>
-              <option value="letter">💌 Love Letter Envelope + Wax Seal</option>
-              <option value="sparkles">✨ Sparkles &amp; Starry Frame</option>
-              <option value="flame">🔥 Flame Emblem</option>
-              <option value="bolt">⚡ Lightning Bolt + Tech Ring</option>
-              <option value="crown">👑 Royal Crown</option>
-              <option value="moon">🌙 Crescent Moon &amp; Stars</option>
-              <option value="music">🎵 Music Notes</option>
-              <option value="floral">🌸 Floral Halo</option>
-            </select>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div>
+              <label class="form-label" for="txtwf-vibe">Gen-Z Canvas Vibe</label>
+              <select id="txtwf-vibe">
+                <option value="aura" selected>✨ Aura Mesh (2026)</option>
+                <option value="glass">🫧 Liquid Glass Card</option>
+                <option value="y2k">💿 Y2K Chrome / Cyber</option>
+                <option value="brutal">⚡ Neo-Brutal Sticker</option>
+                <option value="brat">🍏 Acid / Brat Minimal</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="txtwf-emblem">Vector Emblem</label>
+              <select id="txtwf-emblem">
+                <option value="none">None (Pure Type)</option>
+                <option value="hearts" selected>❤️ Hearts &amp; Love</option>
+                <option value="letter">💌 Love Letter Seal</option>
+                <option value="sparkles">✨ Aura Sparkles</option>
+                <option value="flame">🔥 Flame Emblem</option>
+                <option value="bolt">⚡ Cyber Bolt</option>
+                <option value="crown">👑 Royal Crown</option>
+                <option value="moon">🌙 Moon &amp; Stars</option>
+                <option value="music">🎵 Music Notes</option>
+                <option value="floral">🌸 Floral Halo</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-group">
@@ -5729,25 +5755,25 @@ async function generateQrMatrix(text) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
   const FONTS = {
-    athletic: { weight: '800', family: '"Barlow Condensed", "Impact", sans-serif' },
-    modern: { weight: '700', family: '"Barlow", system-ui, sans-serif' },
+    athletic: { weight: '700', family: '"Space Grotesk", "Plus Jakarta Sans", sans-serif' },
+    modern: { weight: '800', family: '"Plus Jakarta Sans", system-ui, sans-serif' },
     mono: { weight: '700', family: '"JetBrains Mono", monospace' },
     serif: { weight: '700', family: 'Georgia, "Times New Roman", serif' },
   };
 
   const TEMPLATES = {
-    love_letter: { main: 'THINKING\nOF YOU', sub: 'FOREVER YOURS ♥', bg1: '#881337', bg2: '#F43F5E', fg: '#FFF1F2', font: 'serif', size: 30, emblem: 'letter' },
-    like_letter: { main: 'HEY YOU,\nYOU\'RE CUTE', sub: 'JUST A LITTLE NOTE', bg1: '#9D174D', bg2: '#FB7185', fg: '#FFFFFF', font: 'modern', size: 28, emblem: 'letter' },
-    heart_beat:  { main: 'MY HEART\nIS YOURS', sub: 'ALWAYS & FOREVER', bg1: '#4C0519', bg2: '#E11D48', fg: '#FFE4E6', font: 'serif', size: 30, emblem: 'hearts' },
-    miss_you:    { main: 'WISH YOU\nWERE HERE', sub: 'COUNTING MINUTES', bg1: '#312E81', bg2: '#C084FC', fg: '#FFFFFF', font: 'modern', size: 28, emblem: 'sparkles' },
-    lock_in:     { main: 'LOCK IN.\nNO EXCUSES.', sub: 'DAILY FOCUS ⚡', bg1: '#090D16', bg2: '#1E293B', fg: '#FFFFFF', font: 'athletic', size: 34, emblem: 'flame' },
-    grind:       { main: 'OUTWORK\nEVERYONE', sub: 'BEAST MODE', bg1: '#7C2D12', bg2: '#F97316', fg: '#FFFFFF', font: 'athletic', size: 34, emblem: 'bolt' },
-    champion:    { main: 'BUILT\nDIFFERENT', sub: 'LEVEL UP', bg1: '#000000', bg2: '#1C1917', fg: '#FACC15', font: 'athletic', size: 34, emblem: 'crown' },
-    night_vibes: { main: 'GOOD VIBES\nONLY', sub: 'LATE NIGHT', bg1: '#083344', bg2: '#06B6D4', fg: '#ECFEFF', font: 'modern', size: 30, emblem: 'moon' },
-    peace:       { main: 'BREATHE.\nSTAY PRESENT.', sub: 'PEACE OF MIND', bg1: '#052E16', bg2: '#22C55E', fg: '#F0FDF4', font: 'serif', size: 26, emblem: 'floral' },
-    music:       { main: 'LOST IN\nTHE SOUND', sub: 'NOW PLAYING', bg1: '#2E1065', bg2: '#A855F7', fg: '#FAF5FF', font: 'modern', size: 28, emblem: 'music' },
-    dnd_mode:    { main: 'BUSY\nBUILDING', sub: 'DO NOT DISTURB', bg1: '#450A0A', bg2: '#DC2626', fg: '#FFFFFF', font: 'mono', size: 28, emblem: 'none' },
-    sweet_note:  { main: 'SMILE\nTODAY ♥', sub: 'YOU GOT THIS', bg1: '#FFF1F2', bg2: '#FCE7F3', fg: '#881337', font: 'serif', size: 32, emblem: 'hearts' },
+    love_letter: { main: 'thinking\nof you.', sub: 'forever yours ♥', bg1: '#881337', bg2: '#F43F5E', fg: '#FFF1F2', font: 'serif', size: 30, emblem: 'letter', vibe: 'aura' },
+    like_letter: { main: 'hey you,\nyou\'re cute', sub: 'soft launch ♡', bg1: '#9D174D', bg2: '#FB7185', fg: '#FFFFFF', font: 'modern', size: 28, emblem: 'letter', vibe: 'glass' },
+    heart_beat:  { main: 'my heart\nis yours', sub: 'always & forever', bg1: '#4C0519', bg2: '#E11D48', fg: '#FFE4E6', font: 'serif', size: 30, emblem: 'hearts', vibe: 'aura' },
+    miss_you:    { main: 'wish you\nwere here', sub: 'counting mins ✦', bg1: '#312E81', bg2: '#C084FC', fg: '#FFFFFF', font: 'modern', size: 28, emblem: 'sparkles', vibe: 'y2k' },
+    lock_in:     { main: 'LOCKED\nIN.', sub: 'NO EXCUSES ⚡', bg1: '#09090B', bg2: '#4F46E5', fg: '#FFFFFF', font: 'athletic', size: 34, emblem: 'flame', vibe: 'brutal' },
+    grind:       { main: 'OUTWORK\nEVERYONE', sub: 'MAIN CHARACTER', bg1: '#0F172A', bg2: '#FF2E93', fg: '#FFFFFF', font: 'athletic', size: 32, emblem: 'bolt', vibe: 'y2k' },
+    champion:    { main: 'BUILT\nDIFFERENT', sub: '2026 ERA', bg1: '#05050A', bg2: '#7C3AED', fg: '#CCFF00', font: 'athletic', size: 32, emblem: 'crown', vibe: 'brutal' },
+    night_vibes: { main: 'good vibes\nonly.', sub: 'late night aura', bg1: '#083344', bg2: '#00F0FF', fg: '#ECFEFF', font: 'modern', size: 28, emblem: 'moon', vibe: 'aura' },
+    peace:       { main: 'breathe.\nstay present.', sub: 'touch grass 🌸', bg1: '#8ACE00', bg2: '#4D7C0F', fg: '#09090B', font: 'modern', size: 26, emblem: 'floral', vibe: 'brat' },
+    music:       { main: 'lost in\nthe sound', sub: 'on repeat ♫', bg1: '#2E1065', bg2: '#A855F7', fg: '#FAF5FF', font: 'modern', size: 28, emblem: 'music', vibe: 'glass' },
+    dnd_mode:    { main: 'do not\ndisturb.', sub: 'in my zone', bg1: '#450A0A', bg2: '#EF4444', fg: '#FFFFFF', font: 'mono', size: 27, emblem: 'none', vibe: 'brutal' },
+    sweet_note:  { main: 'smile\ntoday ♥', sub: 'good energy', bg1: '#FFF1F2', bg2: '#FBCFE8', fg: '#881337', font: 'serif', size: 32, emblem: 'hearts', vibe: 'aura' },
   };
 
   function drawHeart(ctx, x, y, s) {
@@ -5930,6 +5956,16 @@ async function generateQrMatrix(text) {
     return out.slice(0, 5);
   }
 
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
   function renderTextPoster() {
     const c = $('txtwf-canvas');
     if (!c) return;
@@ -5939,6 +5975,7 @@ async function generateQrMatrix(text) {
     const bg2 = ($('txtwf-bg2') && $('txtwf-bg2').value) || '#1E293B';
     const fg = ($('txtwf-fg') && $('txtwf-fg').value) || '#FFFFFF';
     const fontKey = ($('txtwf-font') && $('txtwf-font').value) || 'athletic';
+    const vibe = ($('txtwf-vibe') && $('txtwf-vibe').value) || 'aura';
     const fontSize = ($('txtwf-size') && Number($('txtwf-size').value)) || 32;
     const keepClock = !!($('txtwf-keep-clock') && $('txtwf-keep-clock').checked);
     const mainText = ($('txtwf-main') && $('txtwf-main').value) || '';
@@ -5946,28 +5983,80 @@ async function generateQrMatrix(text) {
 
     if ($('txtwf-size-val')) $('txtwf-size-val').textContent = String(fontSize);
 
-    // Rich diagonal gradient background
+    // Base fill
     const grad = ctx.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, bg1);
     grad.addColorStop(1, bg2);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle radial highlight ring for depth inside circular watch display
-    const rad = ctx.createRadialGradient(W * 0.35, H * 0.28, 12, W / 2, H / 2, 130);
-    rad.addColorStop(0, 'rgba(255,255,255,0.12)');
-    rad.addColorStop(1, 'rgba(0,0,0,0.18)');
-    ctx.fillStyle = rad;
-    ctx.fillRect(0, 0, W, H);
+    if (vibe === 'aura' || vibe === 'glass') {
+      // Multi-point organic Aura Mesh blobs
+      const b1 = ctx.createRadialGradient(54, 62, 4, 54, 62, 115);
+      b1.addColorStop(0, bg2);
+      b1.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = b1;
+      ctx.fillRect(0, 0, W, H);
 
-    // Thin decorative circular inner hairline
-    ctx.strokeStyle = fg;
-    ctx.globalAlpha = 0.22;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(W / 2, H / 2, 108, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+      const b2 = ctx.createRadialGradient(188, 178, 6, 188, 178, 110);
+      b2.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+      b2.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = b2;
+      ctx.fillRect(0, 0, W, H);
+
+      const b3 = ctx.createRadialGradient(190, 56, 4, 190, 56, 85);
+      b3.addColorStop(0, 'rgba(255, 46, 147, 0.28)');
+      b3.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = b3;
+      ctx.fillRect(0, 0, W, H);
+
+      if (vibe === 'glass') {
+        // Frosted Liquid Glass card inside circular dial
+        ctx.save();
+        roundRectPath(ctx, 24, keepClock ? 58 : 34, 192, keepClock ? 150 : 172, 26);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else if (vibe === 'y2k') {
+      // Y2K Chrome / Cyber orbital ellipses + specular sheen
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 1.6;
+      ctx.translate(W / 2, H / 2);
+      ctx.rotate(-0.35);
+      ctx.beginPath(); ctx.ellipse(0, 0, 108, 46, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.rotate(0.7);
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.beginPath(); ctx.ellipse(0, 0, 108, 46, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      drawSparkle(ctx, 36, 70, 7);
+      drawSparkle(ctx, 204, 174, 8);
+    } else if (vibe === 'brutal') {
+      // Neo-Brutal Sticker frame: crisp offset card + bold border
+      ctx.save();
+      const bx = 26, by = keepClock ? 60 : 38, bw = 188, bh = keepClock ? 146 : 164;
+      roundRectPath(ctx, bx + 5, by + 5, bw, bh, 18);
+      ctx.fillStyle = fg;
+      ctx.fill();
+      roundRectPath(ctx, bx, by, bw, bh, 18);
+      ctx.fillStyle = bg1;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = fg;
+      ctx.stroke();
+      ctx.restore();
+    } else if (vibe === 'brat') {
+      // Acid / Brat minimal soft radial bloom
+      const rad = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, 125);
+      rad.addColorStop(0, 'rgba(255,255,255,0.14)');
+      rad.addColorStop(1, 'rgba(0,0,0,0.08)');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, W, H);
+    }
 
     // Optional crisp vector emblem / symbol frame
     const emblem = ($('txtwf-emblem') && $('txtwf-emblem').value) || 'none';
@@ -5982,36 +6071,42 @@ async function generateQrMatrix(text) {
     ctx.textBaseline = 'middle';
     ctx.font = `${f.weight} ${fontSize}px ${f.family}`;
 
-    const lines = wrapLines(ctx, mainText || 'FLASH', 184);
-    const lineH = Math.round(fontSize * 1.14);
+    const lines = wrapLines(ctx, mainText || 'FLASH', 176);
+    const lineH = Math.round(fontSize * 1.12);
     const totalH = lines.length * lineH;
     const emblemShift = emblem !== 'none' ? 14 : 0;
     const centerY = (keepClock ? 136 : (subText ? 114 : 122)) + emblemShift;
     let y = centerY - totalH / 2 + lineH / 2;
 
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.35)';
-    ctx.shadowBlur = 6;
-    ctx.shadowOffsetY = 2;
+    if (vibe !== 'brat') {
+      ctx.shadowColor = 'rgba(0,0,0,0.38)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+    }
     for (const line of lines) {
-      ctx.fillText(line, W / 2, y, 196);
+      ctx.fillText(line, W / 2, y, 184);
       y += lineH;
     }
     ctx.restore();
 
     if (subText) {
       ctx.save();
-      ctx.fillStyle = fg;
-      ctx.globalAlpha = 0.82;
-      ctx.font = '700 13px "Barlow", sans-serif';
-      const subY = Math.min(204, y + 8);
-      ctx.fillText(subText.toUpperCase(), W / 2, subY, 170);
+      const pillY = Math.min(202, y + 10);
+      ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+      const tw = Math.min(164, ctx.measureText(subText.toUpperCase()).width + 20);
+      roundRectPath(ctx, W / 2 - tw / 2, pillY - 11, tw, 22, 11);
+      ctx.fillStyle = vibe === 'brutal' ? fg : 'rgba(255,255,255,0.18)';
+      ctx.fill();
+      ctx.fillStyle = vibe === 'brutal' ? bg1 : fg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(subText.toUpperCase(), W / 2, pillY, 152);
       ctx.restore();
     }
 
-    // Visual-only preview guide when clock overlay is enabled (NOT baked into pixels; watch draws live clock)
     if ($('txtwf-badge')) {
-      $('txtwf-badge').textContent = keepClock ? '240×240 · Clock Top + Statement' : '240×240 · Pure Statement';
+      $('txtwf-badge').textContent = keepClock ? '240×240 · Clock Top + Gen-Z Poster' : '240×240 · Pure Gen-Z Poster';
     }
   }
 
@@ -6067,7 +6162,7 @@ async function generateQrMatrix(text) {
 
   window.addEventListener('DOMContentLoaded', () => {
     renderTextPoster();
-    ['txtwf-main', 'txtwf-sub', 'txtwf-bg1', 'txtwf-bg2', 'txtwf-fg', 'txtwf-font', 'txtwf-size', 'txtwf-emblem', 'txtwf-keep-clock'].forEach(id => {
+    ['txtwf-main', 'txtwf-sub', 'txtwf-bg1', 'txtwf-bg2', 'txtwf-fg', 'txtwf-font', 'txtwf-size', 'txtwf-vibe', 'txtwf-emblem', 'txtwf-keep-clock'].forEach(id => {
       const el = $(id);
       if (!el) return;
       el.addEventListener('input', () => { renderTextPoster(); updatePushBtn(); });
@@ -6121,6 +6216,10 @@ async function generateQrMatrix(text) {
           if ($('txtwf-emblem')) {
             $('txtwf-emblem').value = tpl.emblem;
             $('txtwf-emblem').dispatchEvent(new Event('change'));
+          }
+          if ($('txtwf-vibe') && tpl.vibe) {
+            $('txtwf-vibe').value = tpl.vibe;
+            $('txtwf-vibe').dispatchEvent(new Event('change'));
           }
           renderTextPoster();
           updatePushBtn();
