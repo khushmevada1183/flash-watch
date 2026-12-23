@@ -264,8 +264,8 @@
     z-index: 950;
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px;
+    gap: 2px;
+    padding: 3px;
     background: var(--bg-inset);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-pill);
@@ -275,16 +275,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 8px 16px;
+    gap: 6px;
+    min-height: 40px;
+    padding: 7px 12px;
     border-radius: var(--radius-pill);
     border: none;
     background: transparent;
     color: var(--fg-secondary);
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
     transition: background 200ms var(--ease), color 200ms var(--ease), transform 150ms var(--ease);
@@ -1021,6 +1022,11 @@
   .ui-select-wrap {
     position: relative;
     width: 100%;
+    z-index: 10;
+  }
+
+  .ui-select-wrap.open {
+    z-index: 700;
   }
 
   .ui-select-native {
@@ -1081,11 +1087,11 @@
     left: 0;
     right: 0;
     z-index: 1050;
-    background: var(--bg-card);
+    background: #12131F;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
     padding: 6px;
-    box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 22px 50px -8px rgba(0, 0, 0, 0.85);
     max-height: 260px;
     overflow-y: auto;
     opacity: 0;
@@ -1095,7 +1101,8 @@
   }
 
   [data-theme="light"] .ui-select-menu {
-    box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.18);
+    background: #FFFFFF;
+    box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.22);
   }
 
   .ui-select-wrap.open .ui-select-menu {
@@ -1373,6 +1380,8 @@
 
   .wf-slider-wrap input[type="range"] {
     flex: 1;
+    min-width: 0;
+    width: 100%;
     accent-color: var(--color-primary);
     height: 36px;
     cursor: pointer;
@@ -1570,14 +1579,56 @@
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 1120px) {
+    .brand-pill {
+      display: none;
+    }
+  }
+
+  @media (max-width: 520px) {
     .topbar-inner {
-      padding-left: 14px;
-      padding-right: 14px;
-      gap: 10px;
+      padding-left: 12px;
+      padding-right: 12px;
+      gap: 8px;
+      min-height: 60px;
+    }
+    .brand {
+      gap: 8px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
+    .brand-mark svg {
+      width: 18px;
+      height: 18px;
     }
     .brand-title {
-      font-size: 20px;
+      font-size: 17px;
+    }
+    .brand-status {
+      font-size: 11px;
+    }
+    .header-actions {
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .header-actions .btn {
+      min-height: 38px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .header-actions .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+    .wf-slider-wrap {
+      flex-basis: 100%;
+      min-width: 100%;
+    }
+  }
       white-space: nowrap;
     }
     .brand-pill {
@@ -6121,11 +6172,12 @@ async function generateQrMatrix(text) {
     ctx.textBaseline = 'middle';
     ctx.font = `${f.weight} ${fontSize}px ${f.family}`;
 
-    const lines = wrapLines(ctx, mainText || 'FLASH', 176);
-    const lineH = Math.round(fontSize * 1.12);
+    const lines = wrapLines(ctx, mainText || 'FLASH', 172);
+    const lineH = Math.min(Math.round(fontSize * 1.1), lines.length >= 3 ? 30 : 38);
     const totalH = lines.length * lineH;
-    const emblemShift = emblem !== 'none' ? 14 : 0;
-    const centerY = (keepClock ? 136 : (subText ? 114 : 122)) + emblemShift;
+    const emblemShift = emblem !== 'none' ? 12 : 0;
+    const subOffset = subText ? -10 : 0;
+    const centerY = (keepClock ? 132 : 118) + emblemShift + subOffset;
     let y = centerY - totalH / 2 + lineH / 2;
 
     ctx.save();
@@ -6135,14 +6187,14 @@ async function generateQrMatrix(text) {
       ctx.shadowOffsetY = 2;
     }
     for (const line of lines) {
-      ctx.fillText(line, W / 2, y, 184);
+      ctx.fillText(line, W / 2, y, 180);
       y += lineH;
     }
     ctx.restore();
 
     if (subText) {
       ctx.save();
-      const pillY = Math.min(202, y + 10);
+      const pillY = Math.min(206, Math.max(y + 12, keepClock ? 182 : 176));
       ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
       const tw = Math.min(164, ctx.measureText(subText.toUpperCase()).width + 20);
       roundRectPath(ctx, W / 2 - tw / 2, pillY - 11, tw, 22, 11);
