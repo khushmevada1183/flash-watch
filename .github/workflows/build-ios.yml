@@ -1,9 +1,12 @@
-name: Build FLASH Watch iOS (.ipa)
+name: Build & Release FLASH Watch (IPA + APK)
 
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-ipa:
@@ -63,3 +66,79 @@ jobs:
           name: FlashWatch-iOS-IPA
           path: build/FlashWatch.ipa
           retention-days: 14
+
+  build-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Dependencies & Capacitor Android
+        run: |
+          npm ci || npm install
+          npm install --no-save @capacitor/android@^6.2.0
+
+      - name: Add & Sync Capacitor Android
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          mkdir -p ../build
+          cp app/build/outputs/apk/debug/app-debug.apk ../build/FlashWatch.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FlashWatch-Android-APK
+          path: build/FlashWatch.apk
+          retention-days: 14
+
+  publish-release:
+    name: Publish GitHub Release (IPA + APK)
+    needs: [build-ipa, build-apk]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: FlashWatch-iOS-IPA
+          path: release-assets
+
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: FlashWatch-Android-APK
+          path: release-assets
+
+      - name: Create / Update Latest Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" release-assets/FlashWatch.ipa release-assets/FlashWatch.apk \
+            --repo "${{ github.repository }}" \
+            --title "FLASH Watch $TAG" \
+            --notes "Automated iOS (.ipa) and Android (.apk) build from commit ${{ github.sha }}." \
+            --latest
