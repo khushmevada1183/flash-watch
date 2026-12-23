@@ -2154,6 +2154,17 @@
         </label>
       </div>
 
+      <div class="toggle-row" style="margin-top:0; margin-bottom:12px; padding-top:10px;">
+        <div>
+          <label class="toggle-label" for="wf-scrim-toggle">Auto-Contrast Scrim</label>
+          <span class="tile-sub">Soft shadow behind clock so text pops on bright photos</span>
+        </div>
+        <label class="switch" aria-label="Toggle contrast scrim behind clock">
+          <input type="checkbox" id="wf-scrim-toggle" checked>
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
       <div class="wf-widget-grid">
         <div class="form-group" style="margin-bottom:0;">
           <label class="form-label" for="wf-time-pos">Clock Position</label>
@@ -4321,6 +4332,16 @@ updateBytes();
       }
     }
     targetCtx.drawImage(rotatedImg, sx, sy, sw, sh, dx, dy, dw, dh);
+
+    // Optional soft contrast scrim behind the clock band so overlay text pops on bright photos
+    if ($('wf-scrim-toggle') && $('wf-scrim-toggle').checked) {
+      const yCenter = timePos === 0 ? Math.round(h * 0.34) : Math.round(h * 0.67);
+      const scrim = targetCtx.createRadialGradient(w / 2, yCenter, Math.round(w * 0.06), w / 2, yCenter, Math.round(w * 0.44));
+      scrim.addColorStop(0, 'rgba(0,0,0,0.44)');
+      scrim.addColorStop(1, 'rgba(0,0,0,0)');
+      targetCtx.fillStyle = scrim;
+      targetCtx.fillRect(0, 0, w, h);
+    }
   }
 
   function widgetSampleText(code) {
@@ -4352,47 +4373,68 @@ updateBytes();
       renderCroppedBackgroundTo(ctx, w, h);
     } else {
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#1E293B');
-      grad.addColorStop(1, '#0B1120');
+      grad.addColorStop(0, '#090912');
+      grad.addColorStop(1, '#1A1430');
       ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      const aura1 = ctx.createRadialGradient(58, 62, 6, 58, 62, 110);
+      aura1.addColorStop(0, 'rgba(139, 92, 246, 0.32)');
+      aura1.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = aura1;
+      ctx.fillRect(0, 0, w, h);
+      const aura2 = ctx.createRadialGradient(186, 178, 6, 186, 178, 105);
+      aura2.addColorStop(0, 'rgba(255, 46, 147, 0.24)');
+      aura2.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = aura2;
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Subtle legibility vignette behind clock band
-    const yCenter = timePos === 0 ? 78 : 164;
-    const vig = ctx.createRadialGradient(w / 2, yCenter, 10, w / 2, yCenter, 92);
-    vig.addColorStop(0, 'rgba(0,0,0,0.34)');
-    vig.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = vig;
-    ctx.fillRect(0, 0, w, h);
+    // Subtle circular dial ticks
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 24; i++) {
+      const ang = (i * Math.PI * 2) / 24;
+      const r1 = i % 6 === 0 ? 110 : 113;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 + Math.cos(ang) * r1, h / 2 + Math.sin(ang) * r1);
+      ctx.lineTo(w / 2 + Math.cos(ang) * 117, h / 2 + Math.sin(ang) * 117);
+      ctx.stroke();
+    }
+    ctx.restore();
 
     // Draw color-coded Time + Battery + Top/Bottom widgets
     const now = new Date();
-    const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    const mins = String(now.getMinutes()).padStart(2, '0');
+    const hrsStr = is12HourMode()
+      ? `${(now.getHours() % 12) || 12}:${mins}`
+      : `${String(now.getHours()).padStart(2, '0')}:${mins}`;
+    const yCenter = timePos === 0 ? 82 : 160;
     const widgetsOn = !$('wf-widgets-toggle') || $('wf-widgets-toggle').checked;
     const upStr = widgetsOn ? widgetSampleText(timeUp) : '';
     const downStr = widgetsOn ? widgetSampleText(timeDown) : '';
+    const batLabel = liveBatteryPct != null ? `BAT ${liveBatteryPct}%` : 'BAT 70%';
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = textColor;
-    ctx.shadowColor = 'rgba(0,0,0,0.65)';
-    ctx.shadowBlur = 4;
+    ctx.shadowColor = 'rgba(0,0,0,0.72)';
+    ctx.shadowBlur = 5;
 
     if (widgetsOn) {
-      ctx.font = '700 11px "JetBrains Mono", monospace';
-      ctx.fillText('BAT 84%', w / 2, 22);
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.fillText(batLabel, w / 2, 26);
     }
 
     if (upStr) {
-      ctx.font = '700 13px "Barlow", sans-serif';
-      ctx.fillText(upStr, w / 2, yCenter - 32);
+      ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(upStr, w / 2, yCenter - 30);
     }
-    ctx.font = '800 46px "Barlow Condensed", sans-serif';
-    ctx.fillText(timeStr, w / 2, yCenter + 2);
+    ctx.font = '700 44px "Space Grotesk", sans-serif';
+    ctx.fillText(hrsStr, w / 2, yCenter + 4);
     if (downStr) {
-      ctx.font = '700 13px "Barlow", sans-serif';
-      ctx.fillText(downStr, w / 2, yCenter + 34);
+      ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(downStr, w / 2, yCenter + 35);
     }
 
     ctx.restore();
@@ -5032,6 +5074,9 @@ updateBytes();
         if ($('wf-down-group')) $('wf-down-group').style.opacity = on ? '1' : '0.45';
         renderWatchPreview();
       };
+    }
+    if ($('wf-scrim-toggle')) {
+      $('wf-scrim-toggle').onchange = renderWatchPreview;
     }
 
     if ($('wf-btn-send')) $('wf-btn-send').onclick = startUpload;
