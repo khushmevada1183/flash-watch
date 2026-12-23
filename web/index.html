@@ -2285,26 +2285,78 @@
       <div class="wf-grid" style="gap:16px; align-items:start;">
         <div>
           <div class="form-group">
-            <label class="form-label" for="txtwf-main">Statement / Headline (supports multiple lines &amp; emoji)</label>
+            <label class="form-label">Ready-Made Templates (Love Letters, Quotes &amp; Vibes)</label>
+            <div id="txtwf-templates" style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn" data-tpl="love_letter" style="min-height:36px; padding:6px 10px; font-size:12px;">💌 Love Letter</button>
+              <button type="button" class="btn" data-tpl="like_letter" style="min-height:36px; padding:6px 10px; font-size:12px;">💕 Like Letter</button>
+              <button type="button" class="btn" data-tpl="heart_beat" style="min-height:36px; padding:6px 10px; font-size:12px;">❤️ My Heart</button>
+              <button type="button" class="btn" data-tpl="miss_you" style="min-height:36px; padding:6px 10px; font-size:12px;">✨ Miss You</button>
+              <button type="button" class="btn" data-tpl="lock_in" style="min-height:36px; padding:6px 10px; font-size:12px;">🔥 Lock In</button>
+              <button type="button" class="btn" data-tpl="grind" style="min-height:36px; padding:6px 10px; font-size:12px;">⚡ Grind Mode</button>
+              <button type="button" class="btn" data-tpl="champion" style="min-height:36px; padding:6px 10px; font-size:12px;">👑 Champion</button>
+              <button type="button" class="btn" data-tpl="night_vibes" style="min-height:36px; padding:6px 10px; font-size:12px;">🌙 Good Vibes</button>
+              <button type="button" class="btn" data-tpl="peace" style="min-height:36px; padding:6px 10px; font-size:12px;">🌸 Stay Calm</button>
+              <button type="button" class="btn" data-tpl="music" style="min-height:36px; padding:6px 10px; font-size:12px;">🎵 Music Mood</button>
+              <button type="button" class="btn" data-tpl="dnd_mode" style="min-height:36px; padding:6px 10px; font-size:12px;">🛡️ Busy</button>
+              <button type="button" class="btn" data-tpl="sweet_note" style="min-height:36px; padding:6px 10px; font-size:12px;">☀️ Smile Today</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="txtwf-main">Statement / Headline (supports multiple lines &amp; symbols)</label>
             <textarea id="txtwf-main" rows="2" maxlength="72" placeholder="STAY HUNGRY&#10;STAY FOOLISH">LOCK IN.
 NO EXCUSES.</textarea>
+            <div id="txtwf-sym-bar" style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+              <button type="button" class="btn" data-sym="♥" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Heart">♥</button>
+              <button type="button" class="btn" data-sym="♡" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Outline Heart">♡</button>
+              <button type="button" class="btn" data-sym="★" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Star">★</button>
+              <button type="button" class="btn" data-sym="✦" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Sparkle">✦</button>
+              <button type="button" class="btn" data-sym="⚡" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Bolt">⚡</button>
+              <button type="button" class="btn" data-sym="🔥" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Flame">🔥</button>
+              <button type="button" class="btn" data-sym="♛" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Crown">♛</button>
+              <button type="button" class="btn" data-sym="☾" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Moon">☾</button>
+              <button type="button" class="btn" data-sym="♫" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Music Note">♫</button>
+              <button type="button" class="btn" data-sym="∞" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Infinity">∞</button>
+              <button type="button" class="btn" data-sym="💌" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Love Letter">💌</button>
+              <button type="button" class="btn" data-sym="❤️" style="min-height:32px; min-width:34px; padding:4px 8px; font-size:13px;" title="Insert Red Heart">❤️</button>
+            </div>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="txtwf-sub">Sub-caption / Accent Tag (optional)</label>
-            <input type="text" id="txtwf-sub" maxlength="28" value="DAILY FOCUS ⚡" placeholder="e.g. KEEP GOING · 2026">
+            <input type="text" id="txtwf-sub" maxlength="28" value="DAILY FOCUS ⚡" placeholder="e.g. ALWAYS YOURS ♥">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="txtwf-emblem">Vector Emblem &amp; Decorative Frame</label>
+            <select id="txtwf-emblem">
+              <option value="none">None (Clean Minimal Ring)</option>
+              <option value="hearts" selected>❤️ Hearts &amp; Floating Love</option>
+              <option value="letter">💌 Love Letter Envelope + Wax Seal</option>
+              <option value="sparkles">✨ Sparkles &amp; Starry Frame</option>
+              <option value="flame">🔥 Flame Emblem</option>
+              <option value="bolt">⚡ Lightning Bolt + Tech Ring</option>
+              <option value="crown">👑 Royal Crown</option>
+              <option value="moon">🌙 Crescent Moon &amp; Stars</option>
+              <option value="music">🎵 Music Notes</option>
+              <option value="floral">🌸 Floral Halo</option>
+            </select>
           </div>
 
           <div class="form-group">
             <label class="form-label">Background Gradient Presets</label>
             <div id="txtwf-bg-presets" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
               <button type="button" class="wf-swatch active" data-bg1="#090D16" data-bg2="#1E293B" data-fg="#FFFFFF" style="background:linear-gradient(135deg,#090D16,#1E293B);" title="AMOLED Slate" aria-label="AMOLED Slate"></button>
+              <button type="button" class="wf-swatch" data-bg1="#881337" data-bg2="#F43F5E" data-fg="#FFF1F2" style="background:linear-gradient(135deg,#881337,#F43F5E);" title="Love Letter Rose" aria-label="Love Letter Rose"></button>
+              <button type="button" class="wf-swatch" data-bg1="#9D174D" data-bg2="#FB7185" data-fg="#FFFFFF" style="background:linear-gradient(135deg,#9D174D,#FB7185);" title="Coral Blush" aria-label="Coral Blush"></button>
+              <button type="button" class="wf-swatch" data-bg1="#312E81" data-bg2="#C084FC" data-fg="#FFFFFF" style="background:linear-gradient(135deg,#312E81,#C084FC);" title="Velvet Lavender" aria-label="Velvet Lavender"></button>
               <button type="button" class="wf-swatch" data-bg1="#7C2D12" data-bg2="#F97316" data-fg="#FFFFFF" style="background:linear-gradient(135deg,#7C2D12,#F97316);" title="Sunset Orange" aria-label="Sunset Orange"></button>
               <button type="button" class="wf-swatch" data-bg1="#083344" data-bg2="#06B6D4" data-fg="#FFFFFF" style="background:linear-gradient(135deg,#083344,#06B6D4);" title="Cyber Cyan" aria-label="Cyber Cyan"></button>
               <button type="button" class="wf-swatch" data-bg1="#052E16" data-bg2="#22C55E" data-fg="#FFFFFF" style="background:linear-gradient(135deg,#052E16,#22C55E);" title="Emerald Pulse" aria-label="Emerald Pulse"></button>
               <button type="button" class="wf-swatch" data-bg1="#2E1065" data-bg2="#A855F7" data-fg="#FFFFFF" style="background:linear-gradient(135deg,#2E1065,#A855F7);" title="Royal Violet" aria-label="Royal Violet"></button>
               <button type="button" class="wf-swatch" data-bg1="#450A0A" data-bg2="#EF4444" data-fg="#FFFFFF" style="background:linear-gradient(135deg,#450A0A,#EF4444);" title="Crimson Night" aria-label="Crimson Night"></button>
               <button type="button" class="wf-swatch" data-bg1="#000000" data-bg2="#000000" data-fg="#FACC15" style="background:#000000; border-color:#FACC15;" title="Pure Black + Gold" aria-label="Pure Black + Gold"></button>
+              <button type="button" class="wf-swatch" data-bg1="#FFF1F2" data-bg2="#FCE7F3" data-fg="#881337" style="background:linear-gradient(135deg,#FFF1F2,#FBCFE8);" title="Soft Pink Paper" aria-label="Soft Pink Paper"></button>
               <button type="button" class="wf-swatch" data-bg1="#F8FAFC" data-bg2="#E2E8F0" data-fg="#0F172A" style="background:linear-gradient(135deg,#F8FAFC,#CBD5E1);" title="Minimal Light" aria-label="Minimal Light"></button>
             </div>
             <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;">
@@ -5683,6 +5735,180 @@ async function generateQrMatrix(text) {
     serif: { weight: '700', family: 'Georgia, "Times New Roman", serif' },
   };
 
+  const TEMPLATES = {
+    love_letter: { main: 'THINKING\nOF YOU', sub: 'FOREVER YOURS ♥', bg1: '#881337', bg2: '#F43F5E', fg: '#FFF1F2', font: 'serif', size: 30, emblem: 'letter' },
+    like_letter: { main: 'HEY YOU,\nYOU\'RE CUTE', sub: 'JUST A LITTLE NOTE', bg1: '#9D174D', bg2: '#FB7185', fg: '#FFFFFF', font: 'modern', size: 28, emblem: 'letter' },
+    heart_beat:  { main: 'MY HEART\nIS YOURS', sub: 'ALWAYS & FOREVER', bg1: '#4C0519', bg2: '#E11D48', fg: '#FFE4E6', font: 'serif', size: 30, emblem: 'hearts' },
+    miss_you:    { main: 'WISH YOU\nWERE HERE', sub: 'COUNTING MINUTES', bg1: '#312E81', bg2: '#C084FC', fg: '#FFFFFF', font: 'modern', size: 28, emblem: 'sparkles' },
+    lock_in:     { main: 'LOCK IN.\nNO EXCUSES.', sub: 'DAILY FOCUS ⚡', bg1: '#090D16', bg2: '#1E293B', fg: '#FFFFFF', font: 'athletic', size: 34, emblem: 'flame' },
+    grind:       { main: 'OUTWORK\nEVERYONE', sub: 'BEAST MODE', bg1: '#7C2D12', bg2: '#F97316', fg: '#FFFFFF', font: 'athletic', size: 34, emblem: 'bolt' },
+    champion:    { main: 'BUILT\nDIFFERENT', sub: 'LEVEL UP', bg1: '#000000', bg2: '#1C1917', fg: '#FACC15', font: 'athletic', size: 34, emblem: 'crown' },
+    night_vibes: { main: 'GOOD VIBES\nONLY', sub: 'LATE NIGHT', bg1: '#083344', bg2: '#06B6D4', fg: '#ECFEFF', font: 'modern', size: 30, emblem: 'moon' },
+    peace:       { main: 'BREATHE.\nSTAY PRESENT.', sub: 'PEACE OF MIND', bg1: '#052E16', bg2: '#22C55E', fg: '#F0FDF4', font: 'serif', size: 26, emblem: 'floral' },
+    music:       { main: 'LOST IN\nTHE SOUND', sub: 'NOW PLAYING', bg1: '#2E1065', bg2: '#A855F7', fg: '#FAF5FF', font: 'modern', size: 28, emblem: 'music' },
+    dnd_mode:    { main: 'BUSY\nBUILDING', sub: 'DO NOT DISTURB', bg1: '#450A0A', bg2: '#DC2626', fg: '#FFFFFF', font: 'mono', size: 28, emblem: 'none' },
+    sweet_note:  { main: 'SMILE\nTODAY ♥', sub: 'YOU GOT THIS', bg1: '#FFF1F2', bg2: '#FCE7F3', fg: '#881337', font: 'serif', size: 32, emblem: 'hearts' },
+  };
+
+  function drawHeart(ctx, x, y, s) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.35);
+    ctx.bezierCurveTo(-s, -s * 0.35, -s * 0.55, -s * 1.15, 0, -s * 0.45);
+    ctx.bezierCurveTo(s * 0.55, -s * 1.15, s, -s * 0.35, 0, s * 0.35);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSparkle(ctx, x, y, r) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const ang = (i * Math.PI) / 4;
+      const rad = i % 2 === 0 ? r : r * 0.32;
+      if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+      else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawEmblem(ctx, emblem, fg, keepClock) {
+    const W = 240, H = 240;
+    const topY = keepClock ? 78 : 54;
+    ctx.save();
+    ctx.fillStyle = fg;
+    ctx.strokeStyle = fg;
+
+    if (emblem === 'hearts') {
+      ctx.globalAlpha = 0.92;
+      drawHeart(ctx, W / 2, topY + 2, 13);
+      ctx.globalAlpha = 0.45;
+      drawHeart(ctx, 42, 92, 6);
+      drawHeart(ctx, 198, 92, 6);
+      drawHeart(ctx, 48, 162, 5);
+      drawHeart(ctx, 192, 162, 5);
+      drawHeart(ctx, W / 2, 214, 7);
+    } else if (emblem === 'letter') {
+      // Crisp sealed love letter envelope with heart wax seal
+      const ew = 36, eh = 24, ex = W / 2 - ew / 2, ey = topY - eh / 2;
+      ctx.globalAlpha = 0.92;
+      ctx.lineWidth = 2.2;
+      ctx.strokeRect(ex, ey, ew, eh);
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.lineTo(W / 2, ey + eh * 0.56);
+      ctx.lineTo(ex + ew, ey);
+      ctx.stroke();
+      ctx.fillStyle = '#FB7185';
+      drawHeart(ctx, W / 2, ey + eh * 0.62, 6.5);
+      ctx.fillStyle = fg;
+      ctx.globalAlpha = 0.38;
+      drawHeart(ctx, 44, 108, 5);
+      drawHeart(ctx, 196, 108, 5);
+      drawSparkle(ctx, 56, 176, 5);
+      drawSparkle(ctx, 184, 176, 5);
+    } else if (emblem === 'sparkles') {
+      ctx.globalAlpha = 0.9;
+      drawSparkle(ctx, W / 2, topY, 12);
+      ctx.globalAlpha = 0.65;
+      drawSparkle(ctx, W / 2 - 22, topY + 6, 6);
+      drawSparkle(ctx, W / 2 + 22, topY + 6, 6);
+      ctx.globalAlpha = 0.45;
+      drawSparkle(ctx, 38, 118, 6);
+      drawSparkle(ctx, 202, 118, 6);
+      drawSparkle(ctx, 64, 192, 5);
+      drawSparkle(ctx, 176, 192, 5);
+    } else if (emblem === 'flame') {
+      ctx.globalAlpha = 0.92;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, topY - 14);
+      ctx.bezierCurveTo(W / 2 + 12, topY - 2, W / 2 + 13, topY + 12, W / 2, topY + 13);
+      ctx.bezierCurveTo(W / 2 - 13, topY + 12, W / 2 - 12, topY - 2, W / 2, topY - 14);
+      ctx.fill();
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 102, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (emblem === 'bolt') {
+      ctx.globalAlpha = 0.95;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 + 3, topY - 14);
+      ctx.lineTo(W / 2 - 9, topY + 2);
+      ctx.lineTo(W / 2 - 1, topY + 2);
+      ctx.lineTo(W / 2 - 4, topY + 14);
+      ctx.lineTo(W / 2 + 9, topY - 2);
+      ctx.lineTo(W / 2 + 1, topY - 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 0.3;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 5]);
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 103, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (emblem === 'crown') {
+      ctx.globalAlpha = 0.95;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 15, topY + 8);
+      ctx.lineTo(W / 2 - 17, topY - 6);
+      ctx.lineTo(W / 2 - 7, topY + 1);
+      ctx.lineTo(W / 2, topY - 10);
+      ctx.lineTo(W / 2 + 7, topY + 1);
+      ctx.lineTo(W / 2 + 17, topY - 6);
+      ctx.lineTo(W / 2 + 15, topY + 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillRect(W / 2 - 15, topY + 10, 30, 3);
+    } else if (emblem === 'moon') {
+      ctx.globalAlpha = 0.92;
+      ctx.beginPath();
+      ctx.arc(W / 2 - 2, topY, 11, 0.4, Math.PI * 1.85);
+      ctx.arc(W / 2 + 4, topY - 3, 9, Math.PI * 1.65, 0.55, true);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 0.65;
+      drawSparkle(ctx, W / 2 + 16, topY - 6, 5);
+      drawSparkle(ctx, 44, 104, 4);
+      drawSparkle(ctx, 194, 152, 5);
+    } else if (emblem === 'music') {
+      ctx.globalAlpha = 0.92;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 7, topY + 7);
+      ctx.lineTo(W / 2 - 7, topY - 9);
+      ctx.lineTo(W / 2 + 10, topY - 12);
+      ctx.lineTo(W / 2 + 10, topY + 4);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(W / 2 - 10, topY + 7, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(W / 2 + 7, topY + 4, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (emblem === 'floral') {
+      ctx.globalAlpha = 0.55;
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI * 2) / 12;
+        const px = W / 2 + Math.cos(a) * 104;
+        const py = H / 2 + Math.sin(a) * 104;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 0.9;
+      for (let p = 0; p < 5; p++) {
+        const a = (p * Math.PI * 2) / 5 - Math.PI / 2;
+        ctx.beginPath();
+        ctx.arc(W / 2 + Math.cos(a) * 7, topY + Math.sin(a) * 7, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
   function wrapLines(ctx, rawText, maxW) {
     const out = [];
     const paras = (rawText || '').split(/\r?\n/);
@@ -5743,6 +5969,12 @@ async function generateQrMatrix(text) {
     ctx.stroke();
     ctx.globalAlpha = 1;
 
+    // Optional crisp vector emblem / symbol frame
+    const emblem = ($('txtwf-emblem') && $('txtwf-emblem').value) || 'none';
+    if (emblem !== 'none') {
+      drawEmblem(ctx, emblem, fg, keepClock);
+    }
+
     // Typography
     const f = FONTS[fontKey] || FONTS.athletic;
     ctx.fillStyle = fg;
@@ -5750,10 +5982,11 @@ async function generateQrMatrix(text) {
     ctx.textBaseline = 'middle';
     ctx.font = `${f.weight} ${fontSize}px ${f.family}`;
 
-    const lines = wrapLines(ctx, mainText || 'FLASH', 186);
-    const lineH = Math.round(fontSize * 1.15);
+    const lines = wrapLines(ctx, mainText || 'FLASH', 184);
+    const lineH = Math.round(fontSize * 1.14);
     const totalH = lines.length * lineH;
-    const centerY = keepClock ? 132 : (subText ? 112 : 120);
+    const emblemShift = emblem !== 'none' ? 14 : 0;
+    const centerY = (keepClock ? 136 : (subText ? 114 : 122)) + emblemShift;
     let y = centerY - totalH / 2 + lineH / 2;
 
     ctx.save();
@@ -5834,12 +6067,66 @@ async function generateQrMatrix(text) {
 
   window.addEventListener('DOMContentLoaded', () => {
     renderTextPoster();
-    ['txtwf-main', 'txtwf-sub', 'txtwf-bg1', 'txtwf-bg2', 'txtwf-fg', 'txtwf-font', 'txtwf-size', 'txtwf-keep-clock'].forEach(id => {
+    ['txtwf-main', 'txtwf-sub', 'txtwf-bg1', 'txtwf-bg2', 'txtwf-fg', 'txtwf-font', 'txtwf-size', 'txtwf-emblem', 'txtwf-keep-clock'].forEach(id => {
       const el = $(id);
       if (!el) return;
       el.addEventListener('input', () => { renderTextPoster(); updatePushBtn(); });
       el.addEventListener('change', () => { renderTextPoster(); updatePushBtn(); });
     });
+
+    // Quick Symbol Insert Chips
+    const symBar = $('txtwf-sym-bar');
+    if (symBar) {
+      symBar.querySelectorAll('[data-sym]').forEach(btn => {
+        btn.onclick = () => {
+          const ta = $('txtwf-main');
+          if (!ta) return;
+          const sym = btn.dataset.sym;
+          const s = ta.selectionStart ?? ta.value.length;
+          const e = ta.selectionEnd ?? ta.value.length;
+          ta.value = ta.value.slice(0, s) + sym + ta.value.slice(e);
+          ta.focus();
+          ta.setSelectionRange(s + sym.length, s + sym.length);
+          renderTextPoster();
+          updatePushBtn();
+        };
+      });
+    }
+
+    // One-click Ready-Made Statement / Love Letter Templates
+    const tplBar = $('txtwf-templates');
+    if (tplBar) {
+      tplBar.querySelectorAll('[data-tpl]').forEach(btn => {
+        btn.onclick = () => {
+          const tpl = TEMPLATES[btn.dataset.tpl];
+          if (!tpl) return;
+          tplBar.querySelectorAll('[data-tpl]').forEach(b => {
+            b.style.borderColor = '';
+            b.style.color = '';
+            b.style.background = '';
+          });
+          btn.style.borderColor = 'var(--color-primary)';
+          btn.style.color = 'var(--color-primary)';
+          btn.style.background = 'var(--color-primary-soft)';
+          if ($('txtwf-main')) $('txtwf-main').value = tpl.main;
+          if ($('txtwf-sub')) $('txtwf-sub').value = tpl.sub;
+          if ($('txtwf-bg1')) $('txtwf-bg1').value = tpl.bg1;
+          if ($('txtwf-bg2')) $('txtwf-bg2').value = tpl.bg2;
+          if ($('txtwf-fg')) $('txtwf-fg').value = tpl.fg;
+          if ($('txtwf-size')) $('txtwf-size').value = String(tpl.size);
+          if ($('txtwf-font')) {
+            $('txtwf-font').value = tpl.font;
+            $('txtwf-font').dispatchEvent(new Event('change'));
+          }
+          if ($('txtwf-emblem')) {
+            $('txtwf-emblem').value = tpl.emblem;
+            $('txtwf-emblem').dispatchEvent(new Event('change'));
+          }
+          renderTextPoster();
+          updatePushBtn();
+        };
+      });
+    }
 
     const presets = $('txtwf-bg-presets');
     if (presets) {

@@ -1,5 +1,5 @@
 // Service Worker for boAt FLASH Watch Web App
-const CACHE_NAME = 'flash-watch-v14';
+const CACHE_NAME = 'flash-watch-v15';
 const ASSETS = [
   './',
   'index.html',
