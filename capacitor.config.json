@@ -4,7 +4,7 @@
   "webDir": "web",
   "bundledWebRuntime": false,
   "ios": {
-    "contentInset": "automatic"
+    "contentInset": "never"
   },
   "plugins": {
     "BluetoothLe": {
