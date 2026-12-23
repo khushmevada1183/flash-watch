@@ -4400,11 +4400,14 @@ updateBytes();
 
   // Exact port of CEDevK6Proxy.modifyDial (lines 489-521) + e.java + ByteUtil.java
   function hexToRgb(hexStr) {
-    const c = hexStr.replace('#', '');
+    const c = (hexStr || '#FFFFFF').replace('#', '');
+    const r = parseInt(c.slice(0, 2), 16);
+    const g = parseInt(c.slice(2, 4), 16);
+    const b = parseInt(c.slice(4, 6), 16);
     return [
-      parseInt(c.slice(0, 2), 16) || 255,
-      parseInt(c.slice(2, 4), 16) || 255,
-      parseInt(c.slice(4, 6), 16) || 255,
+      Number.isNaN(r) ? 255 : r,
+      Number.isNaN(g) ? 255 : g,
+      Number.isNaN(b) ? 255 : b,
     ];
   }
 
@@ -5006,7 +5009,7 @@ updateBytes();
     });
 
     if ($('wf-custom-color')) {
-      $('wf-custom-color').oninput = () => {
+      const onCustomColor = () => {
         const val = $('wf-custom-color').value || '#FFFFFF';
         document.querySelectorAll('.wf-swatch').forEach(s => s.classList.remove('active'));
         if ($('wf-custom-color').parentElement) $('wf-custom-color').parentElement.classList.add('active');
@@ -5014,6 +5017,8 @@ updateBytes();
         if ($('wf-color-hex')) $('wf-color-hex').textContent = val.toUpperCase();
         renderWatchPreview();
       };
+      $('wf-custom-color').oninput = onCustomColor;
+      $('wf-custom-color').onchange = onCustomColor;
     }
 
     if ($('wf-time-pos')) $('wf-time-pos').onchange = () => { timePos = Number($('wf-time-pos').value); extractSuggestedPalette(); renderWatchPreview(); };
@@ -6112,10 +6117,13 @@ async function generateQrMatrix(text) {
 
   function hexToBgr565(hexColor) {
     const clean = (hexColor || '#FFFFFF').replace('#', '');
-    const r = parseInt(clean.slice(0, 2), 16) || 255;
-    const g = parseInt(clean.slice(2, 4), 16) || 255;
-    const b = parseInt(clean.slice(4, 6), 16) || 255;
-    return (((b & 0xF8) << 8) | ((g & 0xFC) << 3) | (r >> 3)) & 0xFFFF;
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    const rr = Number.isNaN(r) ? 255 : r;
+    const gg = Number.isNaN(g) ? 255 : g;
+    const bb = Number.isNaN(b) ? 255 : b;
+    return (((bb & 0xF8) << 8) | ((gg & 0xFC) << 3) | (rr >> 3)) & 0xFFFF;
   }
 
   function buildTextWatchFaceBinary() {
