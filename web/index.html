@@ -4934,6 +4934,7 @@ updateBytes();
       if (labelSpan && origText) labelSpan.textContent = origText;
     }
   }
+  window.streamWatchFaceBle = streamWatchFaceBle;
 
   function setBgPill(visible, pct = 0, title = 'Streaming Watch Face…', sub = 'Running in background queue') {
     const pill = $('wf-bg-pill');
@@ -6550,7 +6551,7 @@ async function generateQrMatrix(text) {
             pollLoop();
           } else {
             showToast('Sending Statement Watch Face to watch…', 'ok');
-            const ok = await streamWatchFaceBle(bin, 'Streaming Statement Face', btn);
+            const ok = await window.streamWatchFaceBle(bin, 'Streaming Statement Face', btn);
             if (ok) showToast('Statement Watch Face uploaded!', 'ok');
           }
         } catch (e) {
