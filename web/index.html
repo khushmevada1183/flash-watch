@@ -4903,6 +4903,38 @@ updateBytes();
 
   let wfUploadingActive = false;
 
+  async function streamWatchFaceBle(bin, title, btn = null) {
+    const labelSpan = btn ? btn.querySelector('span') : null;
+    const origText = labelSpan ? labelSpan.textContent : '';
+    wfCancelled = false;
+    wfUploadingActive = true;
+    setBgPill(true, 0, title, 'Handshaking with watch (type 132)…');
+    if (labelSpan) labelSpan.textContent = 'Sending 0%…';
+    try {
+      await send(CMD.REQUEST, 132);
+      await new Promise(r => setTimeout(r, 400));
+      const total = bin.length;
+      for (let off = 0; off < total; off += 200) {
+        if (wfCancelled) {
+          showToast('Upload cancelled', 'bad');
+          return false;
+        }
+        const sl = bin.subarray(off, Math.min(total, off + 200));
+        await send(CMD.SEND, 131, cat(new Uint8Array([2]), u32(total), u32(off), sl));
+        await new Promise(r => setTimeout(r, 65));
+        const sent = off + sl.length;
+        const pct = Math.min(100, Math.round((sent * 100) / total));
+        setBgPill(true, pct, title, `Sending (${sent} / ${total} B)…`);
+        if (labelSpan) labelSpan.textContent = `Sending ${pct}%…`;
+      }
+      return true;
+    } finally {
+      wfUploadingActive = false;
+      setBgPill(false);
+      if (labelSpan && origText) labelSpan.textContent = origText;
+    }
+  }
+
   function setBgPill(visible, pct = 0, title = 'Streaming Watch Face…', sub = 'Running in background queue') {
     const pill = $('wf-bg-pill');
     if (!pill) return;
@@ -5596,15 +5628,9 @@ async function generateQrMatrix(text) {
             };
             pollQrWf();
           } else {
-            showToast('Sending QR Watch Face over Web Bluetooth…', 'ok');
-            await send(CMD.REQUEST, 132);
-            await new Promise(r => setTimeout(r, 400));
-            for (let off = 0; off < bin.length; off += 200) {
-              const sl = bin.subarray(off, Math.min(bin.length, off + 200));
-              await send(CMD.SEND, 131, cat(new Uint8Array([2]), u32(bin.length), u32(off), sl));
-              await new Promise(r => setTimeout(r, 65));
-            }
-            showToast('Scannable QR Watch Face uploaded!', 'ok');
+            showToast('Sending QR Watch Face to watch…', 'ok');
+            const ok = await streamWatchFaceBle(bin, 'Streaming QR Watch Face', btn);
+            if (ok) showToast('Scannable QR Watch Face uploaded!', 'ok');
           }
         } catch (e) {
           showToast('QR Watch Face failed: ' + (e.message || String(e)), 'bad');
@@ -5825,15 +5851,9 @@ async function generateQrMatrix(text) {
             showToast('Streaming UPI QR Watch Face in background…', 'ok');
             await post('watchface', { bin_b64: btoa(bStr), chunk_size: 200 });
           } else {
-            showToast('Sending QR Watch Face over Web Bluetooth…', 'ok');
-            await send(CMD.REQUEST, 132);
-            await new Promise(r => setTimeout(r, 400));
-            for (let off = 0; off < bin.length; off += 200) {
-              const sl = bin.subarray(off, Math.min(bin.length, off + 200));
-              await send(CMD.SEND, 131, cat(new Uint8Array([2]), u32(bin.length), u32(off), sl));
-              await new Promise(r => setTimeout(r, 65));
-            }
-            showToast('Scannable QR Watch Face uploaded!', 'ok');
+            showToast('Sending QR Watch Face to watch…', 'ok');
+            const ok = await streamWatchFaceBle(bin, 'Streaming QR Watch Face', btn);
+            if (ok) showToast('Scannable QR Watch Face uploaded!', 'ok');
           }
         } catch (err) {
           showToast('QR Watch Face failed: ' + (err.message || String(err)), 'bad');
@@ -6529,15 +6549,9 @@ async function generateQrMatrix(text) {
             };
             pollLoop();
           } else {
-            showToast('Sending Statement Watch Face over Web Bluetooth…', 'ok');
-            await send(CMD.REQUEST, 132);
-            await new Promise(r => setTimeout(r, 400));
-            for (let off = 0; off < bin.length; off += 200) {
-              const sl = bin.subarray(off, Math.min(bin.length, off + 200));
-              await send(CMD.SEND, 131, cat(new Uint8Array([2]), u32(bin.length), u32(off), sl));
-              await new Promise(r => setTimeout(r, 65));
-            }
-            showToast('Statement Watch Face uploaded!', 'ok');
+            showToast('Sending Statement Watch Face to watch…', 'ok');
+            const ok = await streamWatchFaceBle(bin, 'Streaming Statement Face', btn);
+            if (ok) showToast('Statement Watch Face uploaded!', 'ok');
           }
         } catch (e) {
           showToast('Statement push failed: ' + (e.message || String(e)), 'bad');
