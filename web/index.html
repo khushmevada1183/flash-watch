@@ -1558,6 +1558,11 @@
     .comms-grid {
       grid-template-columns: 1fr;
     }
+    #section-notif > aside,
+    #section-face > aside,
+    #section-qr > aside {
+      order: -1;
+    }
   }
 
   @media (max-width: 820px) {
@@ -1662,10 +1667,55 @@
       min-width: 0;
     }
     .card {
-      padding: 16px;
+      padding: 14px;
+    }
+    .card-header {
+      margin-bottom: 10px;
     }
     .card-title {
       font-size: 14px;
+    }
+    .form-group {
+      margin-bottom: 10px;
+    }
+    .preset-row {
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+    .watch-bezel {
+      width: 156px;
+      height: 156px;
+      padding: 14px 12px;
+      border-width: 7px;
+      margin: 4px 0;
+    }
+    .watch-bezel::after {
+      right: -14px;
+      width: 7px;
+      height: 26px;
+    }
+    .preview-title {
+      font-size: 16px;
+    }
+    .preview-body {
+      font-size: 12px;
+    }
+    .watch-preview-card p,
+    #section-qr > aside p {
+      display: none;
+    }
+    .wf-bezel-preview {
+      border-width: 7px;
+      margin: 4px auto 8px !important;
+    }
+    canvas#wf-preview-canvas,
+    canvas#nqr-watch-canvas {
+      width: 150px !important;
+      height: 150px !important;
+    }
+    .wf-stage-wrap {
+      height: 210px;
+      min-height: 190px;
     }
     .kpi-grid {
       gap: 10px;
